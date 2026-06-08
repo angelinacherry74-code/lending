@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Stickers Pack — Магічні Наліпки для Твого Планера</title>
+    <style>
+        /* ==========================================================================
+           1. СТИЛІ ТА ЦИФРОВИЙ ДИЗАЙН (CSS)
+           ========================================================================== */
+        
+        /* Базові налаштування для всього сайту */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --primary-color: #ff6b81;     /* Ніжно-рожевий акцентний колір */
+            --secondary-color: #70a1ff;   /* Пастельно-блакитний для елементів */
+            --dark-color: #2f3542;        /* Колір тексту (темно-сірий, м'якший за чорний) */
+            --bg-light: #f1f2f6;          /* Світлий фон для чергування блоків */
+        }
+
+        body {
+            color: var(--dark-color);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 50px; /* Круглі сучасні кути */
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+            transition: all 0.3s ease; /* Плавна анімація при наведенні */
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px); /* Кнопка ніби підстрибує */
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6);
+        }
+
+        /* Шапка сайту */
+        header {
+            background-color: white;
+            border-bottom: 1px solid #e4e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--dark-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        /* Головний екран (Hero) */
+        .hero {
+            background: linear-gradient(135deg, #fef4f5 0%, #eef3ff 100%);
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #57606f;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* Блок переваг (Features) */
+        .features {
+            text-align: center;
+        }
+
+        .features h2, .gallery h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Адаптивна сітка без медіа-запитів */
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f1f2f6;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Блок галереї / Як це працює */
+        .gallery {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .preview-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        /* Елемент-стікер для демонстрації JS анімації */
+        .interactive-sticker {
+            font-size: 4rem;
+            display: inline-block;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        /* Футер сайту з ціною */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .price-tag {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff4757;
+            margin: 15px 0;
+        }
+
+        footer p {
+            color: #a4b0be;
+            margin-bottom: 20px;
+        }
+
+        /* Адаптивність для мобільних телефонів */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. ШАПКА САЙТУ -->
+    <header>
+        <div class="container">
+            <div class="logo">✨ Юлія<span>Digital</span></div>
+            <a href="#buy" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">Хочу пак!</a>
+        </div>
+    </header>
+
+    <!-- 2. ГОЛОВНИЙ ЕКРАН -->
+    <section class="hero">
+        <div class="container">
+            <h1>Зроби свій планер затишним та яскравим</h1>
+            <p>Пак із 50 унікальних цифрових стікерів у форматі PNG з прозорим фоном. Ідеально підходять для GoodNotes, Notability та Notion.</p>
+            <a href="#buy" class="btn">Замовити набір стікерів</a>
+        </div>
+    </section>
+
+    <!-- 3. БЛОК ПЕРЕВАГ -->
+    <section class="features">
+        <div class="container">
+            <h2>Чому цей пак вам сподобається?</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Прозорий фон (PNG)</h3>
+                    <p>Жодних білих квадратів навколо картинок. Просто бери, перетягуй на сторінку і створюй красу.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Миттєве завантаження</h3>
+                    <p>Одразу після підтвердження оплати ви отримуєте посилання на Google Диск з усіма файлами.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Висока якість</h3>
+                    <p>Всі наліпки намальовані у високій роздільній здатності — вони залишатимуться чіткими навіть при збільшенні.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ІНТЕРАКТИВНА ГАЛЕРЕЯ / ДЕМОНСТРАЦІЯ -->
+    <section class="gallery">
+        <div class="container">
+            <h2>Погляньте на них у дії</h2>
+            <div class="preview-box">
+                <p>Клацніть по наліпці нижче, щоб перевірити її на "міцність" (інтерактивний тест):</p>
+                
+                <!-- Наш інтерактивний елемент для JS -->
+                <div class="interactive-sticker" id="sticker">🐱</div>
+                
+                <h3 id="sticker-status">Він чекає на твій клік!</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ЗАКЛИК ДО ДІЇ ТА ФУТЕР -->
+    <footer id="buy">
+        <div class="container">
+            <h2>Готові прикрасити свої нотатки?</h2>
+            <p>Отримайте повний набір із 50 стікерів "Cozy Vibes Pack" прямо зараз.</p>
+            <div class="price-tag">199 грн</div>
+            
+            <!-- Посилання на покупку (сюди можна вставити посилання на свій Telegram або інший месенджер) -->
+            <a href="https://t.me/твій_юзернейм" target="_blank" class="btn">Купити через Telegram</a>
+            
+            <p style="margin-top: 40px; font-size: 0.8rem; color: #747d8c;">&copy; 2026 Юлія Digital. Всі права захищені.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+       2. ДИНАМІКА ТА ЕФЕКТИ (JavaScript)
+       ========================================================================== */ -->
+    <script>
+        // Знаходимо наші елементи на сторінці
+        const sticker = document.getElementById('sticker');
+        const statusText = document.getElementById('sticker-status');
+        
+        // Масив кумедних фраз, які будуть змінюватися при кліку
+        const phrases = [
+            "Ой! Ти мене клацнув! 🐾",
+            "Я готовий прикрасити твій GoodNotes! 😻",
+            "Стікери роблять планування приємнішим! ✨",
+            "Клік-клік! Купи мене! 🛍️",
+            "Муррр, давай створювати красу разом! 🎨"
+        ];
+
+        // Додаємо подію "Клік" на стікер
+        sticker.addEventListener('click', () => {
+            // 1. Робимо легкий ефект пульсації (збільшуємо і повертаємо назад за допомогою CSS-трансформації)
+            sticker.style.transform = "scale(1.3) rotate(10deg)";
+            
+            setTimeout(() => {
+                sticker.style.transform = "scale(1) rotate(0deg)";
+            }, 150);
+
+            // 2. Вибираємо випадкову фразу з нашого масиву
+            const randomIndex = Math.floor(Math.random() * phrases.length);
+            statusText.innerText = phrases[randomIndex];
+        });
+    </script>
+</body>
+</html>
